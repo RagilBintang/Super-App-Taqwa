@@ -1,9 +1,33 @@
+import 'dart:async'; //timer countdown
 import 'package:flutter/material.dart';
+import 'package:carousel_slider/carousel_slider.dart'; // carousel slider
+import 'package:http/http.dart' as http; // ambil data API
+import 'package:geolocator/geolocator.dart'; // decode JSON
+import 'package:geocoding/geocoding.dart'; //GPS
+import 'package:intl/intl.dart'; // Konversi GPS
+import 'package:permission_handler/permission_handler.dart'; // Izin Handler
+import 'package:shared_preferences/shared_preferences.dart'; // cache Lokal
+import 'package:string_similarity/string_similarity.dart'; // fuzzy match string
+import 'dart:convert'; // decode JSON
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
-  final psterList = const <String>[];
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final CarouselController _controller = CarouselController();
+  int _currentIndex = 0;
+  final posterList = const <String>[
+    'assets/images/idul-fitri.jpg',
+    'assets/images/idul-adha.jpg',
+    'assets/images/ramadhan-kareem.jpg',
+    'assets/images/bg-morning.jpg',
+    'assets/images/bg-siang.jpg',
+    'assets/images/bg-night.jpg',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +98,9 @@ class HomePage extends StatelessWidget {
                             decoration: BoxDecoration(),
                             child: Column(
                               children: [
-                                Image.asset('assets/images/ic_menu_jadwal_sholat.png'),
+                                Image.asset(
+                                  'assets/images/ic_menu_jadwal_sholat.png',
+                                ),
                                 Text(
                                   'Jadwal Sholat',
                                   style: TextStyle(
@@ -95,7 +121,9 @@ class HomePage extends StatelessWidget {
                             decoration: BoxDecoration(),
                             child: Column(
                               children: [
-                                Image.asset('assets/images/ic_play_video_kajian.png'),
+                                Image.asset(
+                                  'assets/images/ic_play_video_kajian.png',
+                                ),
                                 Text(
                                   'Video Kajian',
                                   style: TextStyle(
@@ -113,9 +141,31 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
+            // =======================
+            // [Carousel Section]
+            // =======================
+            buildCarouselSection(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget buildCarouselSection() {
+    return Column(
+      children: [
+        const SizedBox(height: 20,),
+      CarouselSlider.builder(
+        itemCount: posterList.length,
+        itemBuilder: (context, index, realindex){
+          final poster = posterList[index];
+          return Container(
+            child: Image.asset(poster),
+          );
+        }, 
+        options: CarouselOptions(),
+        ),
+      ],
     );
   }
 }
