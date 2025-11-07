@@ -1,4 +1,5 @@
 import 'dart:async'; //timer countdown
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart'; // carousel slider
 import 'package:http/http.dart' as http; // ambil data API
@@ -154,18 +155,58 @@ class _HomePageState extends State<HomePage> {
   Widget buildCarouselSection() {
     return Column(
       children: [
-        const SizedBox(height: 20,),
-      CarouselSlider.builder(
-        itemCount: posterList.length,
-        itemBuilder: (context, index, realindex){
-          final poster = posterList[index];
-          return Container(
-            child: Image.asset(poster),
-          );
-        }, 
-        options: CarouselOptions(),
+        const SizedBox(height: 20),
+        //Carousel
+        CarouselSlider.builder(
+          itemCount: posterList.length,
+          itemBuilder: (context, index, realindex) {
+            final poster = posterList[index];
+            return Container(
+              margin: EdgeInsets.all(15),
+              child: ClipRRect(
+                borderRadius: BorderRadiusGeometry.circular(20),
+                child: Image.asset(
+                  poster,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            );
+          },
+          options: CarouselOptions(
+            autoPlay: true,
+            height: 250,
+            enlargeCenterPage: true,
+            viewportFraction: 0.7,
+            onPageChanged: (index, reason) {
+              setState(() => _currentIndex = index);
+            },
+          ),
+        ),
+
+        //DOT INDIKATOR CAROUSEL
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: posterList.asMap().entries.map((entry) {
+            return GestureDetector(
+              onDoubleTap: () => _currentIndex.animatedToPage(entry.key),
+              child: Container(
+                width: 10,
+                height: 10,
+                margin: EdgeInsets.all(2),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: _currentIndex == entry.key ? Colors.amber : Colors.grey,
+                ),
+              ),
+            );
+          }).toList(),
         ),
       ],
     );
   }
+}
+
+extension on int {
+  void animatedToPage(int key) {}
 }
