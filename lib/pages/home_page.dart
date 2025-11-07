@@ -36,112 +36,10 @@ class _HomePageState extends State<HomePage> {
       body: SingleChildScrollView(
         child: Column(
           children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Container(
-                width: double.infinity,
-                height: 130,
-                decoration: BoxDecoration(
-                  color: Colors.amber,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: <Widget>[
-                      InkWell(
-                        onTap: () {},
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            decoration: BoxDecoration(),
-                            child: Column(
-                              children: [
-                                Image.asset('assets/images/ic_menu_doa.png'),
-                                Text(
-                                  'Doa Dan Dzikir',
-                                  style: TextStyle(
-                                    fontFamily: 'PoppinsItalic',
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () {},
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            decoration: BoxDecoration(),
-                            child: Column(
-                              children: [
-                                Image.asset('assets/images/ic_menu_zakat.png'),
-                                Text(
-                                  'Zakat',
-                                  style: TextStyle(
-                                    fontFamily: 'PoppinsItalic',
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () {},
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            decoration: BoxDecoration(),
-                            child: Column(
-                              children: [
-                                Image.asset(
-                                  'assets/images/ic_menu_jadwal_sholat.png',
-                                ),
-                                Text(
-                                  'Jadwal Sholat',
-                                  style: TextStyle(
-                                    fontFamily: 'PoppinsItalic',
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () {},
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            decoration: BoxDecoration(),
-                            child: Column(
-                              children: [
-                                Image.asset(
-                                  'assets/images/ic_play_video_kajian.png',
-                                ),
-                                Text(
-                                  'Video Kajian',
-                                  style: TextStyle(
-                                    fontFamily: 'PoppinsItalic',
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            // =======================
+            // [Menu Section]
+            // =======================
+            _buildMenuGridSection(),
             // =======================
             // [Carousel Section]
             // =======================
@@ -152,6 +50,58 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  // =======================
+  // [Menu Item Wiedget]
+  // =======================
+  Widget _buildMenuItem(
+    String iconPath, 
+    String title, 
+    String routeName
+      ) 
+    {
+    return Column(
+      children: [
+        Image.asset(iconPath, width: 25,),
+        Text(title),
+      ],
+    );
+  }
+
+  // =======================
+  // [Menu Grid Section Widget]
+  // =======================
+  Widget _buildMenuGridSection() {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: GridView.count(
+        crossAxisCount: 4,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          _buildMenuItem(
+            'assets/images/ic_menu_doa.png', //[ICON PATH]
+           'Doa Harian', // [TITLE]
+            '/doa-harian'), // [ROUTE NAME]
+          _buildMenuItem(
+            'assets/images/ic_menu_doa.png',
+           'Jadwal Sholat',
+            '/Jadwal'),
+          _buildMenuItem(
+            'assets/images/ic_menu_doa.png',
+           'Video Kajian',
+            '/Video'),
+          _buildMenuItem(
+            'assets/images/ic_menu_doa.png',
+           'Zakat',
+            '/Zakat'),
+        ],
+      ),
+    );
+  }
+
+  // ===========================
+  // [Carousel Section]
+  // ===========================
   Widget buildCarouselSection() {
     return Column(
       children: [
@@ -196,7 +146,9 @@ class _HomePageState extends State<HomePage> {
                 margin: EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: _currentIndex == entry.key ? Colors.amber : Colors.grey,
+                  color: _currentIndex == entry.key
+                      ? Colors.amber
+                      : Colors.grey,
                 ),
               ),
             );
