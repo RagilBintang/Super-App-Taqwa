@@ -61,60 +61,57 @@ class _HomePageState extends State<HomePage> {
   Widget _buildHeroSection() {
     return Stack(
       clipBehavior: Clip.none,
-      child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            height: 290,
-            decoration: BoxDecoration(
-              color: Color(0xFFB3E5FC),
-              borderRadius: const BorderRadius.only(
-                bottomLeft: Radius.circular(30),
-                bottomRight: Radius.circular(30),
-              ),
-              image: DecorationImage(
-                image: AssetImage('assets/images/bg-siang.jpg'),
-                fit: BoxFit.cover,
-                ),
-              ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20, 
-              vertical: 20
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Asslamualikum',
-                    style: TextStyle(
-                      fontFamily: 'PoppinsRegular',
-                      fontSize: 16,
-                      color: Colors.white,
-                    ),
-                  ),
-                  Text(
-                    'Ngargoyoso',
-                    style: TextStyle(
-                      fontFamily: 'PoppinsSemiBold',
-                      fontSize: 22,
-                      color: Colors.white,
-                    ),
-                  ),
-                  Text(DateFormat('HH:mm').format(DateTime.now()),style: 
-                  TextStyle(fontFamily: 'PoppinsBold', 
-                  fontSize: 50, 
-                  color: Colors.white,
-                  height: 1.2,
-                    ),
-                  ),
-                ],
-              ),
+      children: [
+        Container(
+          width: double.infinity,
+          height: 290,
+          decoration: BoxDecoration(
+            color: Color(0xFFB3E5FC),
+            borderRadius: const BorderRadius.only(
+              bottomLeft: Radius.circular(30),
+              bottomRight: Radius.circular(30),
+            ),
+            image: DecorationImage(
+              image: AssetImage('assets/images/bg-siang.jpg'),
+              fit: BoxFit.cover,
             ),
           ),
-        ],
-      ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Asslamualikum',
+                  style: TextStyle(
+                    fontFamily: 'PoppinsRegular',
+                    fontSize: 16,
+                    color: Colors.white,
+                  ),
+                ),
+                Text(
+                  'Ngargoyoso',
+                  style: TextStyle(
+                    fontFamily: 'PoppinsSemiBold',
+                    fontSize: 22,
+                    color: Colors.white,
+                  ),
+                ),
+                Text(
+                  DateFormat('HH:mm').format(DateTime.now()),
+                  style: TextStyle(
+                    fontFamily: 'PoppinsBold',
+                    fontSize: 50,
+                    color: Colors.white,
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 
