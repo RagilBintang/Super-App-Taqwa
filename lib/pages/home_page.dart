@@ -18,6 +18,8 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
+final IcDoa = 'assets/images/ic_menu_doa.png';
+
 class _HomePageState extends State<HomePage> {
   final CarouselController _controller = CarouselController();
   int _currentIndex = 0;
@@ -33,19 +35,85 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: <Widget>[
-            // =======================
-            // [Menu Section]
-            // =======================
-            _buildMenuGridSection(),
-            // =======================
-            // [Carousel Section]
-            // =======================
-            buildCarouselSection(),
-          ],
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: <Widget>[
+              // =======================
+              // [Menu Waktu Sholat By Lokasi]
+              // =======================
+              _buildHeroSection(),
+              // =======================
+              // [Menu Section]
+              // =======================
+              _buildMenuGridSection(),
+              // =======================
+              // [Carousel Section]
+              // =======================
+              buildCarouselSection(),
+            ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildHeroSection() {
+    return Stack(
+      clipBehavior: Clip.none,
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            height: 290,
+            decoration: BoxDecoration(
+              color: Color(0xFFB3E5FC),
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(30),
+                bottomRight: Radius.circular(30),
+              ),
+              image: DecorationImage(
+                image: AssetImage('assets/images/bg-siang.jpg'),
+                fit: BoxFit.cover,
+                ),
+              ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20, 
+              vertical: 20
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Asslamualikum',
+                    style: TextStyle(
+                      fontFamily: 'PoppinsRegular',
+                      fontSize: 16,
+                      color: Colors.white,
+                    ),
+                  ),
+                  Text(
+                    'Ngargoyoso',
+                    style: TextStyle(
+                      fontFamily: 'PoppinsSemiBold',
+                      fontSize: 22,
+                      color: Colors.white,
+                    ),
+                  ),
+                  Text(DateFormat('HH:mm').format(DateTime.now()),style: 
+                  TextStyle(fontFamily: 'PoppinsBold', 
+                  fontSize: 50, 
+                  color: Colors.white,
+                  height: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -53,12 +121,7 @@ class _HomePageState extends State<HomePage> {
   // =======================
   // [Menu Item Wiedget]
   // =======================
-  Widget _buildMenuItem(
-    String iconPath, 
-    String title, 
-    String routeName
-      )
-    {
+  Widget _buildMenuItem(String iconPath, String title, String routeName) {
     return InkWell(
       onTap: () {},
       child: Container(
@@ -67,22 +130,20 @@ class _HomePageState extends State<HomePage> {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-            color: Colors.black.withOpacity(0.05), 
-            blurRadius: 4,
-            offset: const Offset(0, 2),
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
             ),
           ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(iconPath, width: 35,),
+            Image.asset(iconPath, width: 35),
             const SizedBox(height: 6),
-            Text(title,
-             style: TextStyle(fontFamily: 
-            'PoppinsRegular', 
-            fontSize: 13
-              ),
+            Text(
+              title,
+              style: TextStyle(fontFamily: 'PoppinsRegular', fontSize: 13),
             ),
           ],
         ),
@@ -99,24 +160,31 @@ class _HomePageState extends State<HomePage> {
       child: GridView.count(
         crossAxisCount: 4,
         shrinkWrap: true,
+        mainAxisSpacing: 16,
+        crossAxisSpacing: 16,
         physics: const NeverScrollableScrollPhysics(),
         children: [
           _buildMenuItem(
-            'assets/images/ic_menu_doa.png', //[ICON PATH]
-           'Doa Harian', // [TITLE]
-            '/doa-harian'), // [ROUTE NAME]
+            IcDoa, //[ICON PATH]
+            'Doa', // [TITLE]
+            '/doa-harian',
+          ), // [ROUTE NAME]
           _buildMenuItem(
             'assets/images/ic_menu_jadwal_sholat.png',
-           'Jadwal Sholat',
-            '/Jadwal'),
+            'Sholat',
+            '/Jadwal',
+          ),
           _buildMenuItem(
             'assets/images/ic_menu_video_kajian.png',
-           'Video Kajian',
-            '/Video'),
+            'Kajian',
+            '/Video',
+          ),
+          _buildMenuItem('assets/images/ic_menu_zakat.png', 'Zakat', '/Zakat'),
           _buildMenuItem(
             'assets/images/ic_menu_zakat.png',
-           'Zakat',
-            '/Zakat'),
+            'Khutbah',
+            '/Khutbah',
+          ),
         ],
       ),
     );
