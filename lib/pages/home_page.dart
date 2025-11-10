@@ -57,13 +57,36 @@ class _HomePageState extends State<HomePage> {
     String iconPath, 
     String title, 
     String routeName
-      ) 
+      )
     {
-    return Column(
-      children: [
-        Image.asset(iconPath, width: 25,),
-        Text(title),
-      ],
+    return InkWell(
+      onTap: () {},
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+            color: Colors.black.withOpacity(0.05), 
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(iconPath, width: 35,),
+            const SizedBox(height: 6),
+            Text(title,
+             style: TextStyle(fontFamily: 
+            'PoppinsRegular', 
+            fontSize: 13
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -83,15 +106,15 @@ class _HomePageState extends State<HomePage> {
            'Doa Harian', // [TITLE]
             '/doa-harian'), // [ROUTE NAME]
           _buildMenuItem(
-            'assets/images/ic_menu_doa.png',
+            'assets/images/ic_menu_jadwal_sholat.png',
            'Jadwal Sholat',
             '/Jadwal'),
           _buildMenuItem(
-            'assets/images/ic_menu_doa.png',
+            'assets/images/ic_menu_video_kajian.png',
            'Video Kajian',
             '/Video'),
           _buildMenuItem(
-            'assets/images/ic_menu_doa.png',
+            'assets/images/ic_menu_zakat.png',
            'Zakat',
             '/Zakat'),
         ],
